@@ -7,6 +7,28 @@
 #   - เช็คอาวุธ: person มีอาวุธอยู่แล้ว (equipment ไม่ใช่ "ไม่มี") -> ใส่เพิ่มไม่ได้
 #   - ผ่านทั้งคู่ -> หักเงิน, เปลี่ยน equipment เป็นชื่ออาวุธ, บวก bonus เข้า power
 #   - return {"status": True/False, "message": ข้อความบอกผล}
+def equip_item(person, weapon):
+    if person["money"] < weapon["price"] or person["equipment"] != "ไม่มี":
+        return False
+    else:
+        person["money"] -= weapon["price"]
+        person["equipment"] = weapon["name"]
+        person["power"] += weapon["bonus"]
+        # weapon = {"name": "ปืนพก 9mm", "price": 50000, "bonus": 5}
+        # person = {"name": "Vito", "money": 60000, "power": 5, "equipment": "ไม่มี"}
+        return True
+
+
+
+
+
+
+
+    # elif equipment != "ไม่มี" :
+    #     print ("ใส่เพิ่มได้")
+    # else :
+
+    
 
 
 # ทดสอบ: python -m weapon_shop.equip_item
