@@ -14,7 +14,7 @@ from personnel.search_member import search_member
 from personnel.remove_member import remove_member
 from weapon_shop.show_catalog import show_catalog
 from weapon_shop.equip_item import equip_item
-from missions.send_mission import send_mission
+# from missions.send_mission import send_mission
 
 def main():
     while True:
@@ -34,32 +34,57 @@ def main():
             print("\n--- เพิ่มลูกน้องใหม่ ---")
             # TODO: รับ name, age, power, money (age/power ใช้ int(), money ใช้ float())
             #       -> add_member(...) -> print เพิ่ม (ชื่อ) ในตำแหน่ง (role) เรียบร้อยแล้ว
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            # print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            name = input("name: ")
+            age = int(input("age: "))
+            power = int(input("power: "))
+            money = float(input("money: "))
+            role = add_member(name, age, power, money)["role"]
+            # print(role)
+            # print(add_member(name, age, power, money))
+            print(f"เพิ่ม {name} ในตำแหน่ง {role} เรียบร้อยแล้ว")
+            # # return add_member
+            # print(add_member)
 
         # ---------- เมนู 2 ----------
         elif choice == '2':
             print("\n--- รายชื่อลูกน้องทั้งหมด ---")
             # TODO: เรียก show_members()
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            # print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            show_members()
 
         # ---------- เมนู 3 ----------
         elif choice == '3':
             print("\n--- ค้นหาประวัติ ---")
             # TODO: รับชื่อ -> search_member() -> เจอ: print ข้อมูล | ไม่เจอ: print ไม่พบชื่อในระบบ
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            # print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            name = input("พิมพ์ชื่อมาเลย: ")    
+            print(search_member(name))
+            # print("ไม่พบชื่อในระบบ: ")
 
         # ---------- เมนู 4 ----------
         elif choice == '4':
             print("\n--- สั่งเก็บลูกน้อง ---")
             # TODO: รับชื่อ -> remove_member() -> True: print สั่งเก็บเรียบร้อย | False: print ไม่พบชื่อในระบบ
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            # print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            name = input("ชื่อลูกน้อง: ")
+            print(remove_member(name))
 
         # ---------- เมนู 5 ----------
         elif choice == '5':
             print("\n=== คลังอาวุธ ===")
             # TODO: show_catalog() -> รับรหัสอาวุธ (หาใน weapons_catalog) -> รับชื่อคน (search_member())
             #       -> equip_item() -> print ข้อความผล และถ้าสำเร็จ print ค่าพลังใหม่
-            print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            # print("!! เมนูนี้ยังไม่ถูกเชื่อม")
+            show_catalog()
+            weapons_code = input("รหัสอาวุธ: ")
+            name = input("ชื่อคน: ")
+            person = search_member(name)
+            if person == "none":
+                continue
+            weapons = weapons_catalog[weapons_code]
+            equip_item(person, weapons)
+            print(equip_item(person, weapons))
 
         # ---------- เมนู 6 (OPTIONAL) ----------
         elif choice == '6':

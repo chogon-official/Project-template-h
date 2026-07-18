@@ -1,5 +1,5 @@
 # =====================================================
-#  personnel/add_member.py — คนรับผิดชอบ: ______________________
+#  personnel/add_member.py — คนรับผิดชอบ: Mick
 # =====================================================
 from data import family_members
 
@@ -25,6 +25,7 @@ def add_member(name, age, power, money):
         "equipment": "ไม่มี"
         }
     family_members.append(member)
+    return member
 
 
 # ทดสอบ: python -m personnel.add_member
